@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
-@custom-variant can-hover (@media (hover: hover));
 
 @theme {
   --color-*: initial;
@@ -176,13 +175,9 @@
 }
 
 @layer components {
-  .project-cell {
-    position: relative;
-  }
-
-  .project-hover-panel,
-  .project-dim {
-    display: none;
+  .project-reveal {
+    animation: project-reveal var(--duration-base) var(--easing-emphasized) both;
+    animation-delay: calc(220ms + var(--reveal-delay, 0ms));
   }
 
   .project-reveal:nth-child(2) {
@@ -201,11 +196,6 @@
     --reveal-delay: 320ms;
   }
 
-  .project-dialog .project-reveal {
-    animation: project-reveal var(--duration-base) var(--easing-emphasized) both;
-    animation-delay: calc(220ms + var(--reveal-delay, 0ms));
-  }
-
   @keyframes project-reveal {
     from {
       opacity: 0;
@@ -213,104 +203,9 @@
     }
   }
 
-  @media (hover: hover) {
-    .project-cell:hover,
-    .project-cell:has(:focus-visible) {
-      z-index: 5;
-    }
-
-    .project-dim {
-      display: block;
-      position: fixed;
-      inset: 0;
-      z-index: 4;
-      background: var(--color-bg-overlay);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity var(--duration-base);
-    }
-
-    .project-hover-panel {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      z-index: 6;
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      width: min(1040px, 92vw);
-      height: min(560px, 86vh);
-      overflow: hidden;
-      border-radius: var(--radius-lg);
-      background: var(--color-bg-surface);
-      box-shadow: var(--shadow-panel);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translate(-50%, -44%) scale(0.92);
-      transition:
-        opacity 300ms,
-        transform 450ms var(--easing-emphasized),
-        visibility 0s 450ms;
-    }
-
-    .project-hover-panel .project-panel-image > img:last-child {
-      transform: scale(1.06);
-      transition: transform 1s var(--easing-emphasized);
-    }
-
-    .project-hover-panel .project-reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition:
-        opacity 400ms,
-        transform 500ms var(--easing-emphasized);
-    }
-
-    #projetos:has(.project-grid:not([data-closed]) .project-cell:is(:hover, :has(:focus-visible))) .project-dim {
-      opacity: 1;
-      transition: opacity 500ms 120ms;
-    }
-
-    .project-grid:not([data-closed]) .project-cell:is(:hover, :has(:focus-visible)) {
-      .project-hover-panel {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: translate(-50%, -50%) scale(1);
-        transition:
-          opacity 450ms 120ms,
-          transform 750ms var(--easing-emphasized) 120ms,
-          visibility 0s 120ms;
-      }
-
-      .project-panel-image > img:last-child {
-        transform: scale(1);
-      }
-
-      .project-reveal {
-        opacity: 1;
-        transform: none;
-        transition-delay: calc(340ms + var(--reveal-delay, 0ms));
-      }
-    }
-  }
-
-  @media (hover: hover) and (width < 48rem) {
-    .project-hover-panel {
-      grid-template-columns: 1fr;
-      grid-template-rows: 200px minmax(0, 1fr);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .project-dialog .project-reveal {
+    .project-reveal {
       animation: none;
-    }
-
-    .project-hover-panel,
-    .project-hover-panel *,
-    .project-dim {
-      transition: none !important;
     }
   }
 }

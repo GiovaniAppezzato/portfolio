@@ -27,7 +27,7 @@
   --color-bg-surface: var(--color-beige-50);
   --color-bg-inverse: var(--color-ink-900);
   --color-bg-placeholder: var(--color-sand-300);
-  --color-bg-overlay: rgba(27, 20, 22, 0.55);
+  --color-bg-overlay: rgba(18, 12, 14, 0.72);
 
   --color-border-default: var(--color-sand-300);
   --color-border-strong: var(--color-ink-900);

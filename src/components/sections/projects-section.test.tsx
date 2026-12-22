@@ -11,7 +11,7 @@ describe('ProjectsSection', () => {
     expect(screen.getAllByRole('article')).toHaveLength(projects.length)
   })
 
-  it('opens the project details in a dialog on touch screens and closes them', async () => {
+  it('opens the project details in a dialog and closes them', async () => {
     render(<ProjectsSection />)
 
     await userEvent.click(screen.getByRole('button', { name: 'Ver mais sobre Logzz' }))
@@ -24,15 +24,5 @@ describe('ProjectsSection', () => {
 
     expect(dialog.hasAttribute('open')).toBe(false)
     expect(within(dialog).queryByText(projects[0].role)).toBeNull()
-  })
-
-  it('locks the hover panels after closing one', async () => {
-    const { container } = render(<ProjectsSection />)
-    const grid = container.querySelector('.project-grid')!
-    const firstPanel = container.querySelector<HTMLElement>('.project-hover-panel')!
-
-    await userEvent.click(within(firstPanel).getByRole('button', { name: 'Fechar' }))
-
-    expect(grid.hasAttribute('data-closed')).toBe(true)
   })
 })
