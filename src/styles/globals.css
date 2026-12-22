@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --leading-*: initial;
+  --tracking-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --container-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
+}
+
+@theme inline reference {
+  --color-text-primary: var(--color-text-primary);
+  --color-text-body: var(--color-text-body);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-accent: var(--color-text-accent);
+  --color-text-label: var(--color-text-label);
+  --color-text-inverse: var(--color-text-inverse);
+  --color-text-inverse-muted: var(--color-text-inverse-muted);
+  --color-text-inverse-accent: var(--color-text-inverse-accent);
+  --color-bg-page: var(--color-bg-page);
+  --color-bg-surface: var(--color-bg-surface);
+  --color-bg-inverse: var(--color-bg-inverse);
+  --color-bg-overlay: var(--color-bg-overlay);
+  --color-border-default: var(--color-border-default);
+  --color-border-strong: var(--color-border-strong);
+  --color-border-inverse: var(--color-border-inverse);
+  --color-action-primary-bg: var(--color-action-primary-bg);
+  --color-action-primary-bg-hover: var(--color-action-primary-bg-hover);
+  --color-action-primary-text: var(--color-action-primary-text);
+  --color-action-inverse-bg: var(--color-action-inverse-bg);
+  --color-action-inverse-text: var(--color-action-inverse-text);
+  --color-node-main: var(--color-node-main);
+  --color-node-support: var(--color-node-support);
+
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+  --font-weight-regular: var(--font-weight-regular);
+  --font-weight-medium: var(--font-weight-medium);
+  --font-weight-semibold: var(--font-weight-semibold);
+  --font-weight-bold: var(--font-weight-bold);
+  --font-weight-extrabold: var(--font-weight-extrabold);
+
+  --text-display: var(--font-size-display);
+  --text-display--line-height: var(--line-height-display);
+  --text-display--letter-spacing: var(--letter-spacing-tighter);
+  --text-display--font-weight: var(--font-weight-medium);
+  --text-heading-1: var(--font-size-heading-1);
+  --text-heading-1--line-height: var(--line-height-heading-1);
+  --text-heading-1--letter-spacing: var(--letter-spacing-tight);
+  --text-heading-1--font-weight: var(--font-weight-bold);
+  --text-heading-2: var(--font-size-heading-2);
+  --text-heading-2--line-height: var(--line-height-heading-2);
+  --text-heading-2--letter-spacing: var(--letter-spacing-tight);
+  --text-heading-2--font-weight: var(--font-weight-bold);
+  --text-heading-3: var(--font-size-heading-3);
+  --text-heading-3--line-height: var(--line-height-heading-3);
+  --text-heading-3--letter-spacing: var(--letter-spacing-normal);
+  --text-heading-3--font-weight: var(--font-weight-semibold);
+  --text-body: var(--font-size-body);
+  --text-body--line-height: var(--line-height-body);
+  --text-body--letter-spacing: var(--letter-spacing-normal);
+  --text-body--font-weight: var(--font-weight-regular);
+  --text-support: var(--font-size-support);
+  --text-support--line-height: var(--line-height-support);
+  --text-support--letter-spacing: var(--letter-spacing-normal);
+  --text-support--font-weight: var(--font-weight-medium);
+
+  --leading-none: var(--line-height-none);
+  --leading-body: var(--line-height-body);
+  --leading-support: var(--line-height-support);
+
+  --tracking-tighter: var(--letter-spacing-tighter);
+  --tracking-tight: var(--letter-spacing-tight);
+  --tracking-normal: var(--letter-spacing-normal);
+  --tracking-label: var(--letter-spacing-label);
+
+  --spacing: var(--space-1);
+  --spacing-gutter: var(--layout-gutter);
+  --spacing-section: var(--layout-section-gap);
+
+  --container-container-max: var(--layout-container-max);
+  --container-content: var(--layout-prose-max);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-full: var(--radius-full);
+
+  --shadow-panel: var(--shadow-panel);
+
+  --transition-duration-fast: var(--duration-fast);
+  --transition-duration-base: var(--duration-base);
+  --transition-duration-slow: var(--duration-slow);
+  --ease-standard: var(--easing-standard);
+  --ease-emphasized: var(--easing-emphasized);
+}
+
+@theme {
+  --animate-network-pulse: network-pulse var(--duration-network) linear infinite;
+  --animate-network-breathe: network-breathe var(--duration-network) ease-in-out infinite;
+
+  @keyframes network-pulse {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -260;
+    }
+  }
+
+  @keyframes network-breathe {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.25);
+    }
+  }
+}
+
+@utility text-label {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-none);
+  letter-spacing: var(--letter-spacing-label);
+  font-weight: var(--font-weight-regular);
+  text-transform: uppercase;
+}
+
+@utility text-label-sm {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label-sm);
+  line-height: var(--line-height-none);
+  letter-spacing: var(--letter-spacing-label);
+  font-weight: var(--font-weight-regular);
+  text-transform: uppercase;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg-page font-sans text-text-primary antialiased;
+  }
+
+  a {
+    color: var(--color-text-accent);
+  }
+
+  a:hover {
+    color: var(--color-action-primary-bg-hover);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-text-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
