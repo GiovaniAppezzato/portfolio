@@ -71,6 +71,11 @@
   --text-support--letter-spacing: var(--letter-spacing-normal);
   --text-support--font-weight: var(--font-weight-medium);
 
+  --text-button: var(--font-size-button);
+  --text-button--line-height: var(--line-height-none);
+  --text-button--letter-spacing: var(--letter-spacing-normal);
+  --text-button--font-weight: var(--font-weight-semibold);
+
   --leading-none: var(--line-height-none);
   --leading-body: var(--line-height-body);
   --leading-support: var(--line-height-support);
