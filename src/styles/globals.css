@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
+@custom-variant can-hover (@media (hover: hover));
+
 @theme {
   --color-*: initial;
   --font-*: initial;
@@ -26,6 +28,7 @@
   --color-bg-page: var(--color-bg-page);
   --color-bg-surface: var(--color-bg-surface);
   --color-bg-inverse: var(--color-bg-inverse);
+  --color-bg-placeholder: var(--color-bg-placeholder);
   --color-bg-overlay: var(--color-bg-overlay);
   --color-border-default: var(--color-border-default);
   --color-border-strong: var(--color-border-strong);
@@ -50,6 +53,10 @@
   --text-display--line-height: var(--line-height-display);
   --text-display--letter-spacing: var(--letter-spacing-tighter);
   --text-display--font-weight: var(--font-weight-medium);
+  --text-heading-cta: var(--font-size-heading-cta);
+  --text-heading-cta--line-height: var(--line-height-heading-cta);
+  --text-heading-cta--letter-spacing: var(--letter-spacing-tight);
+  --text-heading-cta--font-weight: var(--font-weight-medium);
   --text-heading-1: var(--font-size-heading-1);
   --text-heading-1--line-height: var(--line-height-heading-1);
   --text-heading-1--letter-spacing: var(--letter-spacing-tight);
@@ -62,6 +69,10 @@
   --text-heading-3--line-height: var(--line-height-heading-3);
   --text-heading-3--letter-spacing: var(--letter-spacing-normal);
   --text-heading-3--font-weight: var(--font-weight-semibold);
+  --text-lead: var(--font-size-lead);
+  --text-lead--line-height: var(--line-height-lead);
+  --text-lead--letter-spacing: var(--letter-spacing-normal);
+  --text-lead--font-weight: var(--font-weight-regular);
   --text-body: var(--font-size-body);
   --text-body--line-height: var(--line-height-body);
   --text-body--letter-spacing: var(--letter-spacing-normal);
@@ -110,6 +121,22 @@
   --animate-network-pulse: network-pulse var(--duration-network) linear infinite;
   --animate-network-breathe: network-breathe var(--duration-network) ease-in-out infinite;
 
+  --animate-panel-in: panel-in var(--duration-slow) var(--easing-emphasized) both;
+  --animate-backdrop-in: backdrop-in var(--duration-base) var(--easing-standard) both;
+
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.96);
+    }
+  }
+
+  @keyframes backdrop-in {
+    from {
+      opacity: 0;
+    }
+  }
+
   @keyframes network-pulse {
     from {
       stroke-dashoffset: 0;
@@ -148,9 +175,153 @@
   text-transform: uppercase;
 }
 
+@layer components {
+  .project-cell {
+    position: relative;
+  }
+
+  .project-hover-panel,
+  .project-dim {
+    display: none;
+  }
+
+  .project-reveal:nth-child(2) {
+    --reveal-delay: 80ms;
+  }
+
+  .project-reveal:nth-child(3) {
+    --reveal-delay: 160ms;
+  }
+
+  .project-reveal:nth-child(4) {
+    --reveal-delay: 240ms;
+  }
+
+  .project-reveal:nth-child(5) {
+    --reveal-delay: 320ms;
+  }
+
+  .project-dialog .project-reveal {
+    animation: project-reveal var(--duration-base) var(--easing-emphasized) both;
+    animation-delay: calc(220ms + var(--reveal-delay, 0ms));
+  }
+
+  @keyframes project-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  @media (hover: hover) {
+    .project-cell:hover,
+    .project-cell:has(:focus-visible) {
+      z-index: 5;
+    }
+
+    .project-dim {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      background: var(--color-bg-overlay);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--duration-base);
+    }
+
+    .project-hover-panel {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      z-index: 6;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      width: min(1040px, 92vw);
+      height: min(560px, 86vh);
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: var(--color-bg-surface);
+      box-shadow: var(--shadow-panel);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate(-50%, -44%) scale(0.92);
+      transition:
+        opacity 300ms,
+        transform 450ms var(--easing-emphasized),
+        visibility 0s 450ms;
+    }
+
+    .project-hover-panel .project-panel-image > img:last-child {
+      transform: scale(1.06);
+      transition: transform 1s var(--easing-emphasized);
+    }
+
+    .project-hover-panel .project-reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition:
+        opacity 400ms,
+        transform 500ms var(--easing-emphasized);
+    }
+
+    #projetos:has(.project-grid:not([data-closed]) .project-cell:is(:hover, :has(:focus-visible))) .project-dim {
+      opacity: 1;
+      transition: opacity 500ms 120ms;
+    }
+
+    .project-grid:not([data-closed]) .project-cell:is(:hover, :has(:focus-visible)) {
+      .project-hover-panel {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translate(-50%, -50%) scale(1);
+        transition:
+          opacity 450ms 120ms,
+          transform 750ms var(--easing-emphasized) 120ms,
+          visibility 0s 120ms;
+      }
+
+      .project-panel-image > img:last-child {
+        transform: scale(1);
+      }
+
+      .project-reveal {
+        opacity: 1;
+        transform: none;
+        transition-delay: calc(340ms + var(--reveal-delay, 0ms));
+      }
+    }
+  }
+
+  @media (hover: hover) and (width < 48rem) {
+    .project-hover-panel {
+      grid-template-columns: 1fr;
+      grid-template-rows: 200px minmax(0, 1fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-dialog .project-reveal {
+      animation: none;
+    }
+
+    .project-hover-panel,
+    .project-hover-panel *,
+    .project-dim {
+      transition: none !important;
+    }
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   body {

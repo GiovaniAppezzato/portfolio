@@ -26,6 +26,7 @@
   --color-bg-page: var(--color-beige-100);
   --color-bg-surface: var(--color-beige-50);
   --color-bg-inverse: var(--color-ink-900);
+  --color-bg-placeholder: var(--color-sand-300);
   --color-bg-overlay: rgba(27, 20, 22, 0.55);
 
   --color-border-default: var(--color-sand-300);
@@ -49,10 +50,12 @@
   --font-weight-bold: 700;
   --font-weight-extrabold: 800;
 
-  --font-size-display: 44px;
-  --font-size-heading-1: 32px;
+  --font-size-display: clamp(44px, 5.4vw, 72px);
+  --font-size-heading-cta: clamp(36px, 4vw, 56px);
+  --font-size-heading-1: clamp(32px, 3.2vw, 44px);
   --font-size-heading-2: 24px;
   --font-size-heading-3: 18px;
+  --font-size-lead: 19px;
   --font-size-body: 16px;
   --font-size-support: 14px;
   --font-size-button: 16px;
@@ -60,9 +63,11 @@
   --font-size-label-sm: 12px;
 
   --line-height-display: 1.02;
+  --line-height-heading-cta: 1.05;
   --line-height-heading-1: 1.1;
   --line-height-heading-2: 1.2;
   --line-height-heading-3: 1.4;
+  --line-height-lead: 1.6;
   --line-height-body: 1.65;
   --line-height-support: 1.5;
   --line-height-none: 1;
@@ -106,8 +111,6 @@
 
 @media (width >= 48rem) {
   :root {
-    --font-size-display: 72px;
-    --font-size-heading-1: 44px;
     --font-size-heading-2: 28px;
     --font-size-heading-3: 20px;
     --font-size-body: 17px;
