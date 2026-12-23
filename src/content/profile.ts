@@ -14,7 +14,7 @@ export const profile = {
   about: {
     title: 'Gosto de construir sistemas que aguentam crescer.',
     paragraphs: [
-      'Há mais de 4 anos e meio desenvolvo e evoluo aplicações sempre de olho na arquitetura: como as partes se conectam, como o sistema se comporta sob carga e como ele continua simples de manter. Design patterns e boas práticas são as ferramentas que uso para chegar lá.',
+      'Desde 2022 desenvolvo e evoluo aplicações sempre de olho na arquitetura: como as partes se conectam, como o sistema se comporta sob carga e como ele continua simples de manter. Design patterns e boas práticas são as ferramentas que uso para chegar lá.',
       'Na prática, isso significou trabalhar em plataformas com mais de 600 mil usuários ativos, resolvendo desafios de alta concorrência, processamento assíncrono e performance, em segmentos como marketplaces com logística de entregas, telefonia e gestão pública.',
     ],
   },
