@@ -1,75 +1,81 @@
-# React + TypeScript + Vite
+# Portfólio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![Giovani Appezzato, Software Engineer](public/og-image.png)
 
-Currently, two official plugins are available:
+Site pessoal de Giovani Appezzato, publicado em [giovaniappezzato.com.br](https://giovaniappezzato.com.br).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+É uma página única em React com as seções de apresentação, sobre, competências, projetos e contato. O HTML sai pronto do build (prerender), fica num bucket do Cloud Storage e é entregue pela Cloudflare.
 
-## React Compiler
+## Tecnologias
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Item | Escolha |
+|---|---|
+| Build | Vite 8, com prerender do React no build |
+| Interface | React 19 e Tailwind CSS 4, com os tokens do design system em CSS |
+| Testes | Vitest e Testing Library |
+| Hospedagem | Bucket do Cloud Storage, atrás de um Worker da Cloudflare |
+| Infraestrutura | Terraform e GitHub Actions |
 
-## Expanding the ESLint configuration
+## Estrutura
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+├── .github/workflows/
+│   ├── deploy.yml            # lint, testes, build e publicação no bucket
+│   └── infra.yml             # plan e apply do Terraform
+├── docs/                     # documentação técnica
+├── infra/terraform/
+│   └── environments/prd/     # bucket, service account de deploy e APIs
+├── public/                   # arquivos com nome fixo: favicons e imagem de compartilhamento
+├── scripts/
+│   └── prerender.ts          # injeta o HTML no build e gera robots.txt e sitemap.xml
+├── src/
+│   ├── assets/images/        # foto e capturas dos projetos, em WebP
+│   ├── components/
+│   │   ├── network/          # padrão de nós animado do hero
+│   │   ├── projects/         # card e painel de detalhe dos projetos
+│   │   ├── sections/         # seções da página, uma por arquivo
+│   │   └── ui/               # componentes reutilizáveis: botões, títulos, tags
+│   ├── content/
+│   │   ├── profile.ts        # textos do hero e do sobre, contatos e links
+│   │   ├── projects.ts       # projetos: textos, imagens e ordem
+│   │   └── skills.ts         # grupos de competências
+│   ├── styles/
+│   │   ├── tokens.css        # cores, fontes, espaçamentos e tamanhos
+│   │   └── globals.css       # tema do Tailwind e estilos globais
+│   ├── entry-server.tsx      # renderização usada pelo prerender
+│   └── main.tsx              # entrada no navegador
+├── index.html                # meta tags de SEO, Open Graph e dados estruturados
+└── docker-compose.yml        # ambiente local
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Rodar localmente
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Com Docker:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+docker compose up --build
 ```
+
+Sem Docker (Node.js 24):
+
+```bash
+cp .env.example .env.local
+npm ci
+npm run dev
+```
+
+O site abre em http://localhost:5173.
+
+Verificações:
+
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+O build precisa da variável `VITE_SITE_URL`, usada no canonical, nas tags de Open Graph e no sitemap. Localmente ela vem do `.env.local`; sem ela, o build falha de propósito.
+
+## Documentação
+
+- [Infraestrutura](docs/infrastructure.md): deploy, GCP, Cloudflare e o Worker.
