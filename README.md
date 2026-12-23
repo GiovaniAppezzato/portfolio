@@ -1,6 +1,6 @@
 # Portfólio
 
-![Giovani Appezzato, Software Engineer](public/og-image.png)
+![Giovani Appezzato, Software Engineer](public/og-image.jpg)
 
 Site pessoal de Giovani Appezzato, publicado em [giovaniappezzato.com.br](https://giovaniappezzato.com.br).
 
