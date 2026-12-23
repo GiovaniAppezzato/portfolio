@@ -21,6 +21,13 @@ export function AboutSection() {
               {paragraph}
             </p>
           ))}
+          <a
+            href={profile.resume.url}
+            download={profile.resume.fileName}
+            className="self-start text-button underline decoration-1 underline-offset-3"
+          >
+            Baixar currículo
+          </a>
         </div>
       </Container>
     </section>

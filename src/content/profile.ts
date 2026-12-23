@@ -18,6 +18,10 @@ export const profile = {
       'Na prática, isso significou trabalhar em plataformas com mais de 600 mil usuários ativos, resolvendo desafios de alta concorrência, processamento assíncrono e performance, em segmentos como marketplaces com logística de entregas, telefonia e gestão pública.',
     ],
   },
+  resume: {
+    url: '/curriculo-giovani-appezzato.pdf',
+    fileName: 'Currículo Giovani Appezzato.pdf',
+  },
   contact: {
     email: 'giovani.appezzato@gmail.com',
     linkedin: 'https://www.linkedin.com/in/giovani-appezzato',

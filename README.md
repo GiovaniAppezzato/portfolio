@@ -25,7 +25,7 @@ Site pessoal de Giovani Appezzato, publicado em [giovaniappezzato.com.br](https:
 ├── docs/                     # documentação técnica
 ├── infra/terraform/
 │   └── environments/prd/     # bucket, service account de deploy e APIs
-├── public/                   # arquivos com nome fixo: favicons e imagem de compartilhamento
+├── public/                   # arquivos com nome fixo: favicons, imagem de compartilhamento e currículo
 ├── scripts/
 │   └── prerender.ts          # injeta o HTML no build e gera robots.txt e sitemap.xml
 ├── src/
